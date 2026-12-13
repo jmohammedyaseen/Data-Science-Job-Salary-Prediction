@@ -1,7 +1,3 @@
-# ==========================================
-# 1. IMPORT LIBRARIES
-# ==========================================
-
 import pandas as pd
 import numpy as np
 import joblib
@@ -20,12 +16,7 @@ from sklearn.metrics import (
     mean_squared_error,
     r2_score
 )
-
-
-# ==========================================
-# 2. LOAD DATASET
-# ==========================================
-
+ 
 data = pd.read_csv("data/ds_salaries.csv")
 
 print("DATASET SHAPE:", data.shape)
@@ -33,18 +24,10 @@ print("DATASET SHAPE:", data.shape)
 print(data.head())
 
 print(data.info())
-
-
-# ==========================================
-# 3. REMOVE UNNECESSARY COLUMNS
-# ==========================================
+ 
 
 data = data.drop("Unnamed: 0", axis=1)
-
-
-# ==========================================
-# 4. SELECT FEATURES AND TARGET
-# ==========================================
+ 
 
 X = data.drop(
     ["salary_in_usd", "salary", "salary_currency"],
@@ -56,12 +39,7 @@ y = data["salary_in_usd"]
 print("\nFEATURES SHAPE:", X.shape)
 
 print("\nTARGET SHAPE:", y.shape)
-
-
-# ==========================================
-# 5. TRAIN TEST SPLIT
-# ==========================================
-
+ 
 x_train, x_test, y_train, y_test = train_test_split(
     X,
     y,
@@ -72,11 +50,7 @@ x_train, x_test, y_train, y_test = train_test_split(
 print("\nTRAIN DATA:", x_train.shape)
 
 print("TEST DATA:", x_test.shape)
-
-
-# ==========================================
-# 6. IDENTIFY NUMERICAL AND CATEGORICAL FEATURES
-# ==========================================
+ 
 
 numerical_features = x_train.select_dtypes(
     include=["int64", "float64"]
@@ -89,11 +63,7 @@ categorical_features = x_train.select_dtypes(
 print("\nNUMERICAL FEATURES:", numerical_features)
 
 print("\nCATEGORICAL FEATURES:", categorical_features)
-
-
-# ==========================================
-# 7. PREPROCESSING
-# ==========================================
+ 
 
 preprocessor = ColumnTransformer(
     transformers=[
@@ -103,10 +73,7 @@ preprocessor = ColumnTransformer(
     ]
 )
 
-
-# ==========================================
-# 8. RANDOM FOREST MODEL
-# ==========================================
+ 
 
 rf_model = Pipeline(
     steps=[
@@ -124,10 +91,6 @@ rf_model.fit(x_train, y_train)
 rf_predict = rf_model.predict(x_test)
 
 
-# ==========================================
-# 9. GRADIENT BOOSTING MODEL
-# ==========================================
-
 gb_model = Pipeline(
     steps=[
         ("preprocessor", preprocessor),
@@ -144,10 +107,7 @@ gb_model.fit(x_train, y_train)
 
 gb_predict = gb_model.predict(x_test)
 
-
-# ==========================================
-# 10. RANDOM FOREST WITH LOG TRANSFORMATION
-# ==========================================
+ 
 
 log_rf_model = Pipeline(
     steps=[
@@ -170,10 +130,7 @@ log_rf_model.fit(x_train, y_train)
 
 log_rf_predict = log_rf_model.predict(x_test)
 
-
-# ==========================================
-# 11. MODEL EVALUATION
-# ==========================================
+ 
 
 def evaluate_model(name, actual, predicted):
 
@@ -213,9 +170,6 @@ log_rf_results = evaluate_model(
 )
 
 
-# ==========================================
-# 12. COMPARE ALL MODELS
-# ==========================================
 
 results = pd.DataFrame({
 
@@ -249,10 +203,7 @@ print("\nMODEL COMPARISON")
 
 print(results)
 
-
-# ==========================================
-# 13. SELECT BEST MODEL
-# ==========================================
+ 
 
 models = {
     "Random Forest": rf_model,
@@ -273,9 +224,6 @@ best_model = models[best_model_name]
 print("\nBEST MODEL:", best_model_name)
 
 
-# ==========================================
-# 14. FEATURE IMPORTANCE
-# ==========================================
 
 if best_model_name == "Random Forest with Log Transformation":
 
@@ -310,18 +258,12 @@ print("\nTOP 15 IMPORTANT FEATURES")
 print(feature_importance.head(15))
 
 
-# ==========================================
-# 15. SAVE BEST MODEL
-# ==========================================
+ 
 
 joblib.dump(best_model, "best_salary_model.pkl")
 
 print("\nBEST MODEL SAVED SUCCESSFULLY")
 
-
-# ==========================================
-# 16. PREDICT SALARY FOR A NEW EMPLOYEE
-# ==========================================
 
 new_employee = pd.DataFrame({
 
